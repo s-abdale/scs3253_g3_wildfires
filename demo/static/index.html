@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian Wildfire Block Map Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Canadian Wildfire Block Map Dashboard</h1>
+    <p class="subtitle">Granular Thermal Anomaly Tracking &mdash; NASA FIRMS + POWER Predictor</p>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Time Scaling</h2>
+        <div class="slider-row">
+          <div class="slider-head"><span>Timeline Step</span><strong id="week-label">&ndash;</strong></div>
+          <input type="range" id="week" min="1" max="52" step="1" value="31">
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Condition Scaling</h2>
+        <div class="slider-row">
+          <div class="slider-head"><span>Temperature (&deg;C)</span><strong id="temperature-val">&ndash;</strong></div>
+          <input type="range" id="temperature">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Wind Speed (km/h)</span><strong id="wind-val">&ndash;</strong></div>
+          <input type="range" id="wind">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Relative Humidity (%)</span><strong id="humidity-val">&ndash;</strong></div>
+          <input type="range" id="humidity">
+        </div>
+        <div class="slider-row">
+          <div class="slider-head"><span>Precipitation (mm/day)</span><strong id="precip-val">&ndash;</strong></div>
+          <input type="range" id="precip">
+        </div>
+        <button id="reset" type="button">Reset to Seasonal Standard</button>
+        <p class="note">Sliders apply to every node. Fire-weather indices (FFMC, ISI, BUI, FWI) and
+          fire count stay at the seasonal median for each province.</p>
+      </section>
+    </aside>
+
+    <div class="content">
+      <section class="card">
+        <h2 id="model-title">Model</h2>
+        <div class="metrics" id="metrics"></div>
+        <p class="note" id="model-note"></p>
+      </section>
+
+      <section class="card">
+        <h2>Provincial Block Map &amp; Thermal Overlay</h2>
+        <p class="desc">Structured block layout of Canada. Each dot is a real grid cell from the held-out
+          set; its halo grows with the model&rsquo;s predicted max fire radiative power for the chosen
+          week and conditions.</p>
+        <div class="map-wrap">
+          <svg id="map" viewBox="0 0 910 410" preserveAspectRatio="xMidYMid meet"></svg>
+          <div id="tooltip" class="tooltip" hidden></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot low"></i> Low Risk Node (&lt;<b id="lg-mod">10</b> MW)</span>
+          <span><i class="dot moderate"></i> Moderate Anomaly</span>
+          <span><i class="dot high"></i> High Risk Thermal Halo (&gt;<b id="lg-high">40</b> MW)</span>
+        </div>
+        <div id="detail" class="detail">Click a node to see its details.</div>
+      </section>
+
+      <div class="two-col">
+        <section class="card">
+          <h2>Province Summary</h2>
+          <table id="prov-table">
+            <thead><tr><th>Province</th><th>Nodes</th><th>Mean MW</th><th>Max MW</th><th>High risk</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>Held-out Results (real test rows)</h2>
+          <p class="desc" id="heldout-desc">&ndash;</p>
+          <canvas id="scatter" width="520" height="340"></canvas>
+          <p class="note">Each point is a grid cell on a day in this week of the year, from the 20% of data
+            the model never saw during training. Points on the diagonal are perfect predictions.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 {
   "final_model": "XGBoost (log target)",
+  "log_target": true,
   "python_version": "3.13.16",
   "model_file": "wildfire_final_pipeline.joblib",
   "predicts": "max_frp in megawatts (already back-transformed from log1p, clip at 0)",
