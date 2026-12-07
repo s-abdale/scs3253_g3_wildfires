@@ -1,0 +1,41 @@
+{
+  "model": "Voting ensemble (tuned random forest + tuned hist gradient boosting)",
+  "random_forest_params": {
+    "min_samples_leaf": 20,
+    "max_features": 1.0,
+    "max_depth": 20
+  },
+  "hist_gradient_boosting_params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1
+  },
+  "train_years": "2014-2021",
+  "validation_years": "2022-2023",
+  "test_years": "2024-2026",
+  "target": "log1p(max_frp)",
+  "n_test_rows": 43145,
+  "test_rmse_log": 1.23,
+  "baseline_rmse_log": 1.594,
+  "test_rmse_mw": 105.9,
+  "baseline_rmse_mw": 112.43,
+  "test_mae_log": 0.965,
+  "test_r2_log": 0.341,
+  "single_random_forest_test_rmse_log": 1.239,
+  "feature_importances_random_forest": {
+    "num__grid_lat": 0.2331,
+    "num__grid_lon": 0.1178,
+    "num__fwi": 0.1164,
+    "num__doy": 0.0989,
+    "num__T2M": 0.0733,
+    "num__elevation": 0.0694,
+    "num__ffmc": 0.0492,
+    "num__RH2M": 0.0468,
+    "num__PRECTOTCORR": 0.0467,
+    "num__WS10M": 0.0426,
+    "num__bui": 0.0424,
+    "cat__fuel_type_122": 0.0304
+  }
+}

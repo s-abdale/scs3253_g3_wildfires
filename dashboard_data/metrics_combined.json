@@ -1,0 +1,84 @@
+{
+  "train_years": "2014-2021",
+  "validation_years": "2022-2023",
+  "test_years": "2024-2026",
+  "target": "log1p(max_frp)",
+  "model_a_weather_terrain": {
+    "all_rows": {
+      "n_rows": 43145,
+      "rmse_log": 1.23,
+      "rmse_mw": 105.9,
+      "mae_log": 0.965,
+      "r2_log": 0.341
+    },
+    "with_detection_yesterday": {
+      "n_rows": 20963,
+      "rmse_log": 1.379,
+      "rmse_mw": 136.74,
+      "mae_log": 1.108,
+      "r2_log": 0.273
+    },
+    "without_detection_yesterday": {
+      "n_rows": 22182,
+      "rmse_log": 1.07,
+      "rmse_mw": 64.37,
+      "mae_log": 0.83,
+      "r2_log": 0.237
+    }
+  },
+  "model_b_persistence": {
+    "all_rows": {
+      "n_rows": 43145,
+      "rmse_log": 1.134,
+      "rmse_mw": 98.17,
+      "mae_log": 0.887,
+      "r2_log": 0.44
+    },
+    "with_detection_yesterday": {
+      "n_rows": 20963,
+      "rmse_log": 1.218,
+      "rmse_mw": 123.76,
+      "mae_log": 0.979,
+      "r2_log": 0.433
+    },
+    "without_detection_yesterday": {
+      "n_rows": 22182,
+      "rmse_log": 1.047,
+      "rmse_mw": 65.34,
+      "mae_log": 0.799,
+      "r2_log": 0.269
+    }
+  },
+  "baselines": {
+    "median_rmse_log_all_rows": 1.594,
+    "naive_yesterday_rmse_log_rows_with_detection_yesterday": 1.639
+  },
+  "share_test_rows_with_detection_yesterday": 0.486,
+  "model": "Voting ensemble (tuned random forest + tuned hist gradient boosting)",
+  "random_forest_params": {
+    "min_samples_leaf": 20,
+    "max_features": 1.0,
+    "max_depth": 20
+  },
+  "hist_gradient_boosting_params": {
+    "learning_rate": 0.05,
+    "max_iter": 400,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 100,
+    "l2_regularization": 1
+  },
+  "feature_importances_model_b_random_forest": {
+    "num__prev_fire_count_log": 0.3203,
+    "num__prev3_max_frp_log": 0.0981,
+    "num__grid_lat": 0.0968,
+    "num__doy": 0.0701,
+    "num__grid_lon": 0.0619,
+    "num__PRECTOTCORR": 0.0503,
+    "num__T2M": 0.0494,
+    "num__elevation": 0.0385,
+    "num__ffmc": 0.0358,
+    "num__RH2M": 0.0319,
+    "num__isi": 0.0279,
+    "num__WS10M": 0.0268
+  }
+}
