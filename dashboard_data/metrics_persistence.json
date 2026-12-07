@@ -1,0 +1,71 @@
+{
+  "experiment": "3: persistence features + temporal split",
+  "split": {
+    "train": "2014-2021",
+    "validation": "2022-2023",
+    "test": "2024+"
+  },
+  "target": "max_frp (MW); models are trained on log1p(max_frp)",
+  "n_test_rows": 42830,
+  "share_test_rows_with_detection_yesterday": 0.488,
+  "feature_sets": {
+    "W": "weather + terrain + location",
+    "C": "W + same-day fire count (nowcast)",
+    "P": "W + persistence (previous days)",
+    "PC": "W + persistence + same-day count"
+  },
+  "headline_feature_set": "PC",
+  "test_metrics": {
+    "W": {
+      "MAE (MW)": 36.8073,
+      "RMSE (MW)": 106.3667,
+      "R2": 0.0067,
+      "RMSE (log)": 1.2353,
+      "R2 (log)": 0.3364
+    },
+    "C": {
+      "MAE (MW)": 28.1835,
+      "RMSE (MW)": 84.0859,
+      "R2": 0.3793,
+      "RMSE (log)": 0.8967,
+      "R2 (log)": 0.6504
+    },
+    "P": {
+      "MAE (MW)": 33.6202,
+      "RMSE (MW)": 98.3236,
+      "R2": 0.1513,
+      "RMSE (log)": 1.1376,
+      "R2 (log)": 0.4372
+    },
+    "PC": {
+      "MAE (MW)": 27.3531,
+      "RMSE (MW)": 81.9402,
+      "R2": 0.4106,
+      "RMSE (log)": 0.8703,
+      "R2 (log)": 0.6706
+    }
+  },
+  "test_rmse_log_by_subset": {
+    "W": {
+      "all rows": 1.2353,
+      "detection yesterday": 1.3839,
+      "no detection yesterday": 1.0746
+    },
+    "C": {
+      "all rows": 0.8967,
+      "detection yesterday": 0.9629,
+      "no detection yesterday": 0.8285
+    },
+    "P": {
+      "all rows": 1.1376,
+      "detection yesterday": 1.2178,
+      "no detection yesterday": 1.0555
+    },
+    "PC": {
+      "all rows": 0.8703,
+      "detection yesterday": 0.929,
+      "no detection yesterday": 0.8104
+    }
+  },
+  "caveat": "Run on the parquet without land/water labels; water cells are included."
+}
